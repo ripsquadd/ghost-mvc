@@ -1,0 +1,4 @@
+[21-11-2026 06:59:38] error.log: файл был пересоздан (отсутствовал, возможно удалён через SSH/SFTP).
+[Sat Nov 21 06:59:40 2026] PHP 8.5.6 Development Server (http://0.0.0.0:8080) started
+[01-Dec-2026 08:39:55 UTC] PHP Deprecated:  optional(): Implicitly marking parameter $callback as nullable is deprecated, the explicit nullable type must be used instead in /workspace/vendor/illuminate/support/helpers.php on line 202
+[01-Dec-2026 08:39:55 UTC] PHP Deprecated:  with(): Implicitly marking parameter $callback as nullable is deprecated, the explicit nullable type must be used instead in /workspace/vendor/illuminate/support/helpers.php on line 434

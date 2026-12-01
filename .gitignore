@@ -1,0 +1,11 @@
+# websrv: framework cores
+/vendor/
+/node_modules/
+venv/
+.venv/
+.websrv_bash_history
+.websrv/
+.gitconfig
+dist/
+.idea/
+.vscode/
