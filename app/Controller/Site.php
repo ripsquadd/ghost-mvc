@@ -3,6 +3,9 @@
 namespace Controller;
 
 use Model\Post;
+use Model\User;
+use Src\Auth\Auth;
+use Src\Request;
 use Src\View;
 
 class Site
@@ -16,6 +19,33 @@ class Site
     public function hello(): View
     {
         // Можем вернуть объект View напрямую благодаря магическому методу __toString()
-        return new View('site.hello', ['message' => 'Главная страница ghost MVC работает!']);
+        return new View('site.hello', ['message' => 'Добро пожаловать в закрытый раздел ghost MVC!']);
+    }
+
+    public function signup(Request $request): View
+    {
+        if ($request->method === 'POST' && User::create($request->all())) {
+            app()->route->redirect('/login');
+        }
+        return new View('site.signup');
+    }
+
+    public function login(Request $request): View
+    {
+        if ($request->method === 'GET') {
+            return new View('site.login');
+        }
+
+        if (Auth::attempt($request->all())) {
+            app()->route->redirect('/hello');
+        }
+
+        return new View('site.login', ['message' => 'Неправильные логин или пароль']);
+    }
+
+    public function logout(): never
+    {
+        Auth::logout();
+        app()->route->redirect('/login');
     }
 }
