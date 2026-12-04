@@ -3,52 +3,131 @@
 namespace Src;
 
 use Error;
+use FastRoute\RouteCollector;
+use FastRoute\RouteParser\Std;
+use FastRoute\DataGenerator\MarkBased;
+use FastRoute\Dispatcher\MarkBased as Dispatcher;
 
 class Route
 {
     private static array $routes = [];
-    private static string $prefix = '';
+    private static array $groupStack = [];
+    private static int $lastIndex = -1;
+    private string $prefix = '';
 
-    public static function setPrefix(string $value): void
+    // Регистрация маршрута
+    public static function add(string|array $httpMethod, string $route, array $action): self
     {
-        self::$prefix = $value;
+        $groupPrefix = implode('', self::$groupStack);
+        $fullRoute = '/' . trim($groupPrefix . '/' . trim($route, '/'), '/');
+        if ($fullRoute !== '/') {
+            $fullRoute = rtrim($fullRoute, '/');
+        }
+
+        self::$routes[] = [
+            'method' => $httpMethod,
+            'route' => $fullRoute,
+            'action' => $action,
+            'middlewares' => [],
+        ];
+        self::$lastIndex = array_key_last(self::$routes);
+
+        return new self();
     }
 
-    public static function add(string $route, array $action): void
+    // Группировка маршрутов с общим префиксом
+    public static function group(string $prefix, callable $callback): void
     {
-        $route = '/' . trim($route, '/');
-        if (!array_key_exists($route, self::$routes)) {
-            self::$routes[$route] = $action;
+        self::$groupStack[] = '/' . trim($prefix, '/');
+        $callback();
+        array_pop(self::$groupStack);
+    }
+
+    // Привязка посредников к последнему добавленному маршруту
+    public function middleware(string ...$middlewares): self
+    {
+        if (self::$lastIndex >= 0) {
+            array_push(self::$routes[self::$lastIndex]['middlewares'], ...$middlewares);
         }
+        return $this;
+    }
+
+    public function setPrefix(string $value = ''): self
+    {
+        $this->prefix = $value;
+        return $this;
+    }
+
+    public function getUrl(string $url): string
+    {
+        return $this->prefix . '/' . ltrim($url, '/');
+    }
+
+    public function redirect(string $url): never
+    {
+        header('Location: ' . $this->getUrl($url));
+        exit();
     }
 
     public function start(): void
     {
-        // Получаем чистый URI без GET-параметров
-        $path = explode('?', $_SERVER['REQUEST_URI'])[0];
+        $httpMethod = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+        $uri = explode('?', $_SERVER['REQUEST_URI'] ?? '/')[0];
+        $uri = rawurldecode($uri);
 
-        // Отрезаем префикс, если проект в подпапке
-        if (self::$prefix !== '' && str_starts_with($path, self::$prefix)) {
-            $path = substr($path, strlen(self::$prefix));
+        if ($this->prefix !== '' && str_starts_with($uri, $this->prefix)) {
+            $uri = substr($uri, strlen($this->prefix));
         }
-        $path = '/' . trim($path, '/');
+        $uri = '/' . trim($uri, '/');
 
-        if (!array_key_exists($path, self::$routes)) {
-            throw new Error("Маршрут '{$path}' не найден");
-        }
-
-        [$class, $action] = self::$routes[$path];
-
-        if (!class_exists($class)) {
-            throw new Error("Контроллер '{$class}' не существует");
+        // Наполняем коллектор FastRoute
+        $collector = new RouteCollector(new Std(), new MarkBased());
+        foreach (self::$routes as $index => $item) {
+            $collector->addRoute($item['method'], $item['route'], $index);
         }
 
-        if (!method_exists($class, $action)) {
-            throw new Error("Метод '{$action}' не найден в контроллере '{$class}'");
+        $dispatcher = new Dispatcher($collector->getData());
+        $routeInfo = $dispatcher->dispatch($httpMethod, $uri);
+
+        switch ($routeInfo[0]) {
+            case Dispatcher::NOT_FOUND:
+                http_response_code(404);
+                throw new Error("Маршрут '{$uri}' не найден (404)");
+
+            case Dispatcher::METHOD_NOT_ALLOWED:
+                http_response_code(405);
+                throw new Error("HTTP-метод '{$httpMethod}' не поддерживается (405)");
+
+            case Dispatcher::FOUND:
+                $routeData = self::$routes[$routeInfo[1]];
+                $vars = array_values($routeInfo[2]);
+
+                // Запускаем посредников и передаем объект Request в контроллер
+                $request = $this->runMiddlewares($routeData['middlewares']);
+                $vars[] = $request;
+
+                [$class, $action] = $routeData['action'];
+                $response = (new $class())->$action(...$vars);
+                echo $response;
+                break;
+        }
+    }
+
+    private function runMiddlewares(array $middlewares): Request
+    {
+        $request = new Request();
+        $registered = app()->settings->app['routeMiddleware'] ?? [];
+
+        foreach ($middlewares as $middleware) {
+            [$name, $param] = array_pad(explode(':', $middleware, 2), 2, null);
+            if (isset($registered[$name])) {
+                $result = (new $registered[$name]())->handle($request, $param);
+                if ($result instanceof Request) {
+                    $request = $result;
+                }
+            }
         }
 
-        // Создаем контроллер, вызываем метод и выводим результат
-        $response = (new $class())->$action();
-        echo $response;
+        return $request;
     }
 }
