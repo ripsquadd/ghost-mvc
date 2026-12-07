@@ -1,4 +1,5 @@
 <?php
+error_reporting(E_ALL & ~E_DEPRECATED);
 require_once __DIR__ . '/public/index.php';
 // это для websrv
 // на самом деле костыль для nginx, который ищёт index.php в корне проекта,
