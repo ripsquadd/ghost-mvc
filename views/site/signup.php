@@ -1,8 +1,18 @@
 <h2>Регистрация нового пользователя</h2>
-<p><?= htmlspecialchars($message ?? '') ?></p>
+
+<?php if (!empty($errors)): ?>
+    <ul style="color: red;">
+        <?php foreach ($errors as $fieldErrors): ?>
+            <?php foreach ($fieldErrors as $error): ?>
+                <li><?= htmlspecialchars($error) ?></li>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
+    </ul>
+<?php endif; ?>
+
 <form method="post">
-    <label>Имя <input type="text" name="name" required></label>
-    <label>Логин <input type="text" name="login" required></label>
-    <label>Пароль <input type="password" name="password" required></label>
+    <label>Имя <input type="text" name="name"></label>
+    <label>Логин <input type="text" name="login"></label>
+    <label>Пароль <input type="password" name="password"></label>
     <button type="submit">Зарегистрироваться</button>
 </form>
