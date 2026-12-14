@@ -46,4 +46,18 @@ class Auth
     {
         Session::clear('id');
     }
+
+    public static function generateCSRF(): string
+    {
+        if (!Session::get('csrf_token')) {
+            Session::set('csrf_token', bin2hex(random_bytes(32)));
+        }
+        return Session::get('csrf_token');
+    }
+
+    public static function checkCSRF(?string $token): bool
+    {
+        $sessionToken = Session::get('csrf_token');
+        return is_string($token) && is_string($sessionToken) && hash_equals($sessionToken, $token);
+    }
 }

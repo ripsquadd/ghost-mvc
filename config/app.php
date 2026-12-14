@@ -11,6 +11,7 @@ return [
         'unique' => \Validators\UniqueValidator::class,
     ],
     'routeAppMiddleware' => [
+        'csrf' => \Middlewares\CSRFMiddleware::class,
         'trim' => \Middlewares\TrimMiddleware::class,
     ],
 ];
