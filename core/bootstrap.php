@@ -1,11 +1,13 @@
 <?php
-
 declare(strict_types=1);
 
 const DIR_CONFIG = __DIR__ . '/../config';
 
 // Подключаем автозагрузчик Composer
 require_once __DIR__ . '/../vendor/autoload.php';
+
+// Подключаем файл с функциями-хелперами (app() и e())
+require_once __DIR__ . '/helpers.php';
 
 // Функция загрузки всех конфигурационных файлов
 function getConfigs(string $path = DIR_CONFIG): array
@@ -24,11 +26,5 @@ function getConfigs(string $path = DIR_CONFIG): array
 require_once __DIR__ . '/../routes/web.php';
 
 $app = new Src\Application(new Src\Settings(getConfigs()));
-
-function app(): Src\Application
-{
-    global $app;
-    return $app;
-}
 
 return $app;

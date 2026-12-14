@@ -62,3 +62,113 @@
 [02-Dec-2026 04:46:59 UTC] PHP Deprecated:  Illuminate\Support\Enumerable::unlessNotEmpty(): Implicitly marking parameter $default as nullable is deprecated, the explicit nullable type must be used instead in /workspace/vendor/illuminate/collections/Enumerable.php on line 366
 [02-Dec-2026 04:46:59 UTC] PHP Deprecated:  Illuminate\Support\Enumerable::first(): Implicitly marking parameter $callback as nullable is deprecated, the explicit nullable type must be used instead in /workspace/vendor/illuminate/collections/Enumerable.php on line 478
 [02-Dec-2026 04:46:59 UTC] PHP Deprecated:  Illuminate\Support\Enumerable::last(): Implicitly marking parameter $callback as nullable is deprecated, the explicit nullable type must be used instead in /workspace/vendor/illuminate/collections/Enumerable.php on line 620
+[14-Dec-2026 05:12:44 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:12:45 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:13:17 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:13:19 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:15:51 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:15:51 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:16:20 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:16:21 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:16:22 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:21:27 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:21:31 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:22:30 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:22:56 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:22:57 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:25:46 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:28:14 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:28:15 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 10
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:28:51 UTC] PHP Fatal error:  Cannot redeclare function app() (previously declared in /workspace/core/bootstrap.php:31) in /workspace/core/helpers.php on line 3
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:28:53 UTC] PHP Fatal error:  Cannot redeclare function app() (previously declared in /workspace/core/bootstrap.php:31) in /workspace/core/helpers.php on line 3
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:28:56 UTC] PHP Fatal error:  Cannot redeclare function app() (previously declared in /workspace/core/bootstrap.php:31) in /workspace/core/helpers.php on line 3
+Stack trace:
+#0 /workspace/public/index.php(7): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:36:56 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 12
+Stack trace:
+#0 /workspace/public/index.php(8): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}
+[14-Dec-2026 05:36:57 UTC] PHP Fatal error:  Cannot redeclare function e() (previously declared in /workspace/vendor/illuminate/support/helpers.php:109) in /workspace/core/helpers.php on line 12
+Stack trace:
+#0 /workspace/public/index.php(8): require_once()
+#1 /workspace/index.php(3): require_once('/workspace/publ...')
+#2 {main}

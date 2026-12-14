@@ -1,1 +1,1 @@
-<h2><?= htmlspecialchars($message ?? '') ?></h2>
+<h2><?= e($message ?? '') ?></h2>
