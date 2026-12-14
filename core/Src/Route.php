@@ -116,12 +116,23 @@ class Route
     private function runMiddlewares(array $middlewares): Request
     {
         $request = new Request();
-        $registered = app()->settings->app['routeMiddleware'] ?? [];
+        $appMiddleware = app()->settings->app['routeAppMiddleware'] ?? [];
+        $routeMiddleware = app()->settings->app['routeMiddleware'] ?? [];
 
+        // 1. Сначала запускаем глобальные middleware
+        foreach ($appMiddleware as $name => $class) {
+            [$mwName, $param] = array_pad(explode(':', $name, 2), 2, null);
+            $result = (new $class())->handle($request, $param);
+            if ($result instanceof Request) {
+                $request = $result;
+            }
+        }
+
+        // 2. Затем запускаем middleware конкретного маршрута
         foreach ($middlewares as $middleware) {
             [$name, $param] = array_pad(explode(':', $middleware, 2), 2, null);
-            if (isset($registered[$name])) {
-                $result = (new $registered[$name]())->handle($request, $param);
+            if (isset($routeMiddleware[$name])) {
+                $result = (new $routeMiddleware[$name]())->handle($request, $param);
                 if ($result instanceof Request) {
                     $request = $result;
                 }
