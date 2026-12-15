@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+use Ripsquadd\Validator\Validator;
 
 const DIR_CONFIG = __DIR__ . '/../config';
 
@@ -24,7 +25,7 @@ function getConfigs(string $path = DIR_CONFIG): array
 
 // Подключаем файл маршрутов
 require_once __DIR__ . '/../routes/web.php';
+Validator::extend('unique', \Validators\UniqueValidator::class);
 
 $app = new Src\Application(new Src\Settings(getConfigs()));
-
 return $app;

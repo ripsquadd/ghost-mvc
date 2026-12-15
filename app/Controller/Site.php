@@ -7,7 +7,7 @@ use Model\User;
 use Src\Auth\Auth;
 use Src\Request;
 use Src\View;
-use Src\Validator\Validator;
+use Ripsquadd\Validator\Validator;
 
 class Site
 {

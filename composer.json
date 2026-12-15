@@ -4,11 +4,18 @@
     "type": "project",
     "license": "MIT",
     "minimum-stability": "dev",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/ripsquadd/validator"
+        }
+    ],
     "require": {
         "php": "^8.4",
         "illuminate/database": "^9.50",
         "illuminate/events": "9.x-dev",
-        "nikic/fast-route": "^2.0@dev"
+        "nikic/fast-route": "^2.0@dev",
+        "ripsquadd/validator": "dev-main"
     },
     "autoload": {
         "psr-4": {

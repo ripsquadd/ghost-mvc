@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fcdf30f9c9ead999b3316f1a64fc7114",
+    "content-hash": "06b4bbac621424fe515d7254c90902c7",
     "packages": [
         {
             "name": "brick/math",
@@ -1151,6 +1151,40 @@
             "time": "2022-04-08T16:41:45+00:00"
         },
         {
+            "name": "ripsquadd/validator",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ripsquadd/validator.git",
+                "reference": "d343a6b39a750c4435cf064d71c8aa014ac9df82"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/ripsquadd/validator/zipball/d343a6b39a750c4435cf064d71c8aa014ac9df82",
+                "reference": "d343a6b39a750c4435cf064d71c8aa014ac9df82",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.4"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Ripsquadd\\Validator\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Simple validation library for PHP 8.4",
+            "support": {
+                "source": "https://github.com/ripsquadd/validator/tree/main",
+                "issues": "https://github.com/ripsquadd/validator/issues"
+            },
+            "time": "2026-12-14T06:34:25+00:00"
+        },
+        {
             "name": "symfony/console",
             "version": "6.4.x-dev",
             "source": {
@@ -1838,12 +1872,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/string.git",
-                "reference": "13a37db7aa38b940e8b880fb7750a183bc5181d1"
+                "reference": "d39baf11e1cac9723195f1392a80a6ca19faf82e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/string/zipball/13a37db7aa38b940e8b880fb7750a183bc5181d1",
-                "reference": "13a37db7aa38b940e8b880fb7750a183bc5181d1",
+                "url": "https://api.github.com/repos/symfony/string/zipball/d39baf11e1cac9723195f1392a80a6ca19faf82e",
+                "reference": "d39baf11e1cac9723195f1392a80a6ca19faf82e",
                 "shasum": ""
             },
             "require": {
@@ -1921,7 +1955,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-06T17:47:15+00:00"
+            "time": "2026-12-15T14:11:19+00:00"
         },
         {
             "name": "symfony/translation",
@@ -2185,7 +2219,8 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "illuminate/events": 20,
-        "nikic/fast-route": 20
+        "nikic/fast-route": 20,
+        "ripsquadd/validator": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,
