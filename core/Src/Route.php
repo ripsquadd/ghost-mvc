@@ -7,6 +7,7 @@ use FastRoute\RouteCollector;
 use FastRoute\RouteParser\Std;
 use FastRoute\DataGenerator\MarkBased;
 use FastRoute\Dispatcher\MarkBased as Dispatcher;
+use Src\Exceptions\RedirectException;
 
 class Route
 {
@@ -65,9 +66,9 @@ class Route
 
     public function redirect(string $url): never
     {
-        header('Location: ' . $this->getUrl($url));
-        exit();
+        throw new RedirectException($this->getUrl($url));
     }
+
 
     public function start(): void
     {
