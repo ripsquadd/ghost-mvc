@@ -7,7 +7,7 @@ use Error;
 class Settings
 {
     public function __construct(
-        private readonly array $settings = []
+        private array $settings = []
     ) {}
 
     public function __get(string $key): mixed
@@ -28,8 +28,28 @@ class Settings
         return '/' . trim($this->path['views'] ?? 'views', '/');
     }
 
+    public function getRoutePath(): string
+    {
+        return '/' . trim($this->path['routes'] ?? 'routes', '/');
+    }
+
     public function getDbSetting(): array
     {
         return $this->db ?? [];
+    }
+
+    public function getAuthClassName(): string
+    {
+        return $this->app['auth'] ?? '';
+    }
+
+    public function getIdentityClassName(): string
+    {
+        return $this->app['identity'] ?? '';
+    }
+
+    public function removeAppMiddleware(string $key): void
+    {
+        unset($this->settings['app']['routeAppMiddleware'][$key]);
     }
 }
